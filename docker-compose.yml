@@ -7,6 +7,6 @@ services:
       - "9418:9418"                                                                                                                                                                    
     volumes:                                                                                                                                                                           
       # Map your repo to /git inside the container                                                                                                                                 
-      - $GIT_REPO_PATH:/git                                                                                                   
+      - $GIT_REPO_PATH:/srv/git/$REPO_NAME
     # Use the same UID as defined in the Dockerfile to avoid permission issues                                                                                                         
     user: "1000:1000"
