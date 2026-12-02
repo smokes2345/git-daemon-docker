@@ -1,0 +1,12 @@
+services:                                                                                                                                                                              
+  flux-git-daemon:                                                                                                                                                                     
+    build: .                                                                                                                                                                           
+    container_name: flux-git-daemon                                                                                                                                                    
+    restart: unless-stopped                                                                                                                                                            
+    ports:                                                                                                                                                                             
+      - "9418:9418"                                                                                                                                                                    
+    volumes:                                                                                                                                                                           
+      # Map your repo to /git inside the container                                                                                                                                 
+      - $GIT_REPO_PATH:/git                                                                                                   
+    # Use the same UID as defined in the Dockerfile to avoid permission issues                                                                                                         
+    user: "1000:1000"
